@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>비밀 프로젝트 다운로드</title>
+    <style>
+        /* 기본 스타일: 검정 배경, 스크롤 금지 */
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            background-color: black;
+            overflow: hidden;
+            font-family: 'Noto Sans KR', sans-serif;
+        }
+
+        /* [화면 1] 다운로드 화면 스타일 */
+        #download-screen {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            height: 100%;
+            /* 네온 초록색 테두리 */
+            border: 15px solid #00ff00;
+            box-sizing: border-box;
+            box-shadow: 0 0 20px rgba(0, 255, 0, 0.5);
+        }
+
+        /* 초록색 다운로드 버튼 */
+        #download-button {
+            padding: 20px 40px;
+            font-size: 1.2rem;
+            color: #00ff00;
+            background-color: transparent;
+            border: 3px solid #00ff00;
+            border-radius: 10px;
+            cursor: pointer;
+            text-align: center;
+            text-decoration: none;
+            text-shadow: 0 0 10px #00ff00;
+            box-shadow: 0 0 15px rgba(0, 255, 0, 0.5);
+            animation: pulse 1.5s infinite;
+        }
+
+        /* [화면 2] 다운로드 실패 안내 화면 스타일 (처음엔 숨김) */
+        #info-screen {
+            display: none; /* JS로 켤 예정 */
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            height: 100%;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            box-sizing: border-box;
+            /* 다운로드 화면과 동일한 초록 테두리 유지 */
+            border: 15px solid #00ff00;
+        }
+
+        /* 다운로드 실패! 텍스트 (강조) */
+        #fail-text {
+            font-size: 2.3rem;
+            color: #ff3333; /* 실패 느낌의 깔끔한 빨간색 */
+            font-weight: bold;
+            margin-bottom: 25px;
+        }
+
+        /* 최종 오프라인 안내 메시지 */
+        #message-text {
+            font-size: 1.3rem;
+            color: #ffffff;
+            line-height: 1.8;
+            background-color: rgba(0, 255, 0, 0.1); /* 연한 초록색 배경 박스 */
+            padding: 25px;
+            border: 2px solid #00ff00;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 340px;
+            box-shadow: 0 0 15px rgba(0, 255, 0, 0.2);
+        }
+
+        #message-text strong {
+            color: #00ff00; /* 핵심 장소 초록색 강조 */
+            font-size: 1.5rem;
+        }
+
+        /* 애니메이션 정의 */
+        @keyframes pulse {
+            0% { box-shadow: 0 0 15px rgba(0, 255, 0, 0.5); }
+            50% { box-shadow: 0 0 25px rgba(0, 255, 0, 0.8), 0 0 10px rgba(0, 255, 0, 0.5) inset; }
+            100% { box-shadow: 0 0 15px rgba(0, 255, 0, 0.5); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- [화면 1] 다운로드 메인 화면 (접속하자마자 바로 뜸) -->
+    <div id="download-screen">
+        <button id="download-button">방탈출.exe 다운로드하기</button>
+    </div>
+
+    <!-- [화면 2] 다운로드 실패 후 안내 화면 -->
+    <div id="info-screen">
+        <div id="fail-text">❌ 다운로드 실패!</div>
+        
+        <div id="message-text">
+            온라인 다운로드가 불가능합니다.<br><br>
+            <strong>정보관 3층<br>설렘온실</strong>에서 만나요!
+        </div>
+    </div>
+
+    <script>
+        // 다운로드 버튼 클릭 시 바로 실패/안내 화면으로 전환
+        document.getElementById('download-button').addEventListener('click', function() {
+            // 1. 다운로드 버튼 화면 숨기기
+            document.getElementById('download-screen').style.display = 'none';
+            // 2. 안내 화면 보여주기
+            document.getElementById('info-screen').style.display = 'flex';
+        });
+    </script>
+</body>
+</html>
